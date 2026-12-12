@@ -397,7 +397,7 @@ let lastData = null;
 function fmtUsd(v) { return "$" + Number(v).toFixed(2); }
 function fmtPct(v) { return (v > 0 ? "+" : "") + Number(v).toFixed(2) + "%"; }
 function fmtKrw(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
-function fmtMan(v) { return (Math.round(v / 10000) / 100).toLocaleString("ko-KR") + "만"; }
+function fmtMan(v) { return Math.round(v / 10000).toLocaleString("ko-KR") + "만"; }
 
 function render(data) {
   if (!data || !data.dbc || !data.tip || !data.btc) return;
