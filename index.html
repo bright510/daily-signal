@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>매일 자산 시그널 · DBC 카나리아 · TIP 모멘텀 · 비트코인</title>
+<meta name="description" content="매일 아침 업데이트되는 DBC 카나리아 신호, TIP 1·3·6·12개월 모멘텀, 비트코인 목표가(7,300만 원) 대시보드.">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="매일 자산 시그널">
+<meta property="og:title" content="매일 자산 시그널">
+<meta property="og:description" content="DBC 카나리아 · TIP 모멘텀 · 비트코인 목표가를 매일 아침 한 화면에서.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-sub: #f0f2f5;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #0f172a;
+    --accent-fg: #f8fafc;
+    --safe: #059669;
+    --safe-bg: #ecfdf5;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --neg: #dc2626;
+    --neg-bg: #fef2f2;
+    --blue: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-sub: #1c2331;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --line: #262f40;
+      --accent: #f8fafc;
+      --accent-fg: #0b0e14;
+      --safe: #34d399;
+      --safe-bg: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --neg: #f87171;
+      --neg-bg: rgba(239, 68, 68, 0.14);
+      --blue: #60a5fa;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 18px 16px calc(30px + env(safe-area-inset-bottom));
+    padding-top: calc(18px + env(safe-area-inset-top));
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .updated { font-size: 12px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .head-actions { display: flex; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:active { opacity: 0.7; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .btn[hidden] { display: none; }
+
+  .banner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--warn);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .banner.is-go { border-left-color: var(--safe); }
+  .banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.safe { background: var(--safe-bg); color: var(--safe); }
+  .badge.neg { background: var(--neg-bg); color: var(--neg); }
+  .banner-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .banner-desc { font-size: 13px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ticker {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .price {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+  .meta-line { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+  .meter { background: var(--surface-sub); border-radius: 8px; height: 10px; overflow: hidden; margin: 8px 0 6px; }
+  .meter-fill { height: 100%; border-radius: 8px; background: var(--blue); transition: width 0.3s ease; }
+  .meter-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .tip-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .tip-table tr { border-top: 1px solid var(--line); }
+  .tip-table tr:first-child { border-top: none; }
+  .tip-table td { padding: 7px 2px; font-size: 13px; }
+  .tip-table td.num {
+    text-align: right;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-left: 6px;
+  }
+  .pos { color: var(--safe); }
+  .neg-txt { color: var(--neg); }
+
+  .strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .strategy-card h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .strategy-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .bar-row { margin-bottom: 12px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-val { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .bar-track { height: 12px; background: var(--surface-sub); border-radius: 8px; overflow: hidden; }
+  .bar-inner { height: 100%; border-radius: 8px; }
+  .note-box {
+    background: var(--surface-sub);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .note-box strong { color: var(--text); }
+
+  footer { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  footer p + p { margin-top: 6px; }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">MACRO CANARY &amp; SIGNAL</div>
+      <h1>매일 자산 시그널</h1>
+      <p class="sub">DBC 카나리아 · TIP 모멘텀 · 비트코인 목표가 대시보드</p>
+      <p class="updated" id="updatedLine">시세 불러오는 중…</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn primary" id="installBtn" type="button" hidden>앱 설치</button>
+      <button class="btn" id="refreshBtn" type="button">새로고침</button>
+    </div>
+  </header>
+
+  <section class="banner" id="signalBanner">
+    <div class="banner-top">
+      <span class="badge warn" id="bannerBadge">경고 · 현금 대피 구간</span>
+      <span class="ticker" id="bannerDate">기준일 2026-12-11</span>
+    </div>
+    <div class="banner-title" id="bannerTitle">DBC 1년 상승률 +24.32% — 아직 안전 구간(+15% 이하) 대기 중</div>
+    <div class="banner-desc" id="bannerDesc">인플레이션·원자재 과열 구간에서는 SPY·QQQ·IEF·GLD 대신 현금(초단기채) 대피 전략이 9년·5년 모두 우위였습니다.</div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="ticker">DBC · 카나리아</div>
+          <div class="card-title">미국 원자재 ETF</div>
+        </div>
+        <span class="badge warn" id="dbcBadge">대기</span>
+      </div>
+      <div class="price" id="dbcPrice">$28.73</div>
+      <div class="meta-line" id="dbcMeta">1년 전($23.11) 대비 +24.32% · 마감 2026-12-11</div>
+      <div class="meter">
+        <div class="meter-fill" id="dbcMeter" style="width: 81%; background: var(--warn);"></div>
+      </div>
+      <div class="meter-labels">
+        <span>0%</span>
+        <span>목표 ≤ +15%</span>
+        <span>+30%</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="ticker">TIP · 모멘텀</div>
+          <div class="card-title">미국 물가연동채 ETF</div>
+        </div>
+        <span class="badge neg" id="tipBadge">미충족</span>
+      </div>
+      <div class="price" id="tipPrice">$104.90</div>
+      <div class="meta-line" id="tipMeta">1·3·6개월 모두 플러스 판정 · 마감 2026-12-11</div>
+      <table class="tip-table" id="tipTable">
+        <tbody></tbody>
+      </table>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="ticker">KRW-BTC · 업비트</div>
+          <div class="card-title">비트코인</div>
+        </div>
+        <span class="badge warn" id="btcBadge">목표 대기</span>
+      </div>
+      <div class="price" id="btcPrice">63,188,000원</div>
+      <div class="meta-line" id="btcMeta">전일 대비 -0.73% · 목표 7,300만 원</div>
+      <div class="meter">
+        <div class="meter-fill" id="btcMeter" style="width: 86.5%; background: var(--blue);"></div>
+      </div>
+      <div class="meter-labels">
+        <span id="btcNow">현재 6,319만</span>
+        <span id="btcGap">목표까지 +15.5%</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="strategy-card">
+    <h2>DBC 카나리아 전략 백테스트 (4,000만 원 기준)</h2>
+    <p class="strategy-sub">최근 9년 (2017.12~2026.12 · 월간 리밸런싱 · SPY·QQQ·IEF·GLD 각 1,000만 원)</p>
+
+    <div class="bar-row">
+      <div class="bar-head">
+        <span>DBC &gt; +15% 시 현금 대피 (39개월 대피)</span>
+        <span class="bar-val">1억 1,254만 원 (연 +12.2% · MDD -6.9%)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-inner" style="width: 100%; background: var(--safe);"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-head">
+        <span>카나리아 없음 (4종 균등 유지)</span>
+        <span class="bar-val">1억 580만 원 (연 +11.4% · MDD -20.4%)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-inner" style="width: 94%; background: var(--blue);"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-head">
+        <span>TIP 1·3·6개월 미충족 시 현금 대피</span>
+        <span class="bar-val">6,839만 원 (연 +6.1% · MDD -6.9%)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-inner" style="width: 61%; background: var(--muted);"></div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      최근 5년(2021.12~2026.12)으로도 <strong>DBC &gt; +15% 현금 대피</strong>는 7,376만 원(연 +13.0%, MDD -5.7%)으로, 카나리아 없음(6,135만 원, MDD -20.4%)을 앞섰습니다.
+    </div>
+  </section>
+
+  <footer>
+    <p>매일 아침 미국 ETF·비트코인 시세가 자동 업데이트됩니다. (한국시간 07:35경, 미국 장 마감 직후)</p>
+    <p>시세 출처: Yahoo Finance(DBC·TIP 일별 종가) · 업비트(KRW-BTC 실시간) · 페이지를 열 때마다 비트코인은 실시간 시세를 한 번 더 확인합니다.</p>
+    <p>이 페이지는 정보 제공용이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DEFAULT_DATA = {
+  updated_at: "2026-12-13T07:35:00+09:00",
+  dbc: { price: 28.73, prev_1y_price: 23.11, prev_1y_date: "2025-12-11", yoy_pct: 24.32, as_of: "2026-12-11", triggered: false },
+  tip: {
+    price: 104.90,
+    as_of: "2026-12-11",
+    periods: [
+      { label: "1개월", date: "2026-11-11", price: 105.26, pct: -0.34 },
+      { label: "3개월", date: "2026-09-11", price: 105.84, pct: -0.89 },
+      { label: "6개월", date: "2026-06-11", price: 109.60, pct: -4.29 },
+      { label: "12개월", date: "2025-12-11", price: 110.40, pct: -4.98 }
+    ],
+    all_136_positive: false
+  },
+  btc: { price: 63188000, change_pct: -0.73, target: 73000000, as_of: "2026-12-12", reached: false }
+};
+
+const $ = (id) => document.getElementById(id);
+let lastData = null;
+
+function fmtUsd(v) { return "$" + Number(v).toFixed(2); }
+function fmtPct(v) { return (v > 0 ? "+" : "") + Number(v).toFixed(2) + "%"; }
+function fmtKrw(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
+function fmtMan(v) { return (Math.round(v / 10000) / 100).toLocaleString("ko-KR") + "만"; }
+
+function render(data) {
+  if (!data || !data.dbc || !data.tip || !data.btc) return;
+  lastData = data;
+  const dbc = data.dbc, tip = data.tip, btc = data.btc;
+
+  // 기준 시각
+  let stamp = "";
+  if (data.updated_at) {
+    const d = new Date(data.updated_at);
+    if (!isNaN(d.getTime())) {
+      stamp = d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+  }
+  $("updatedLine").textContent = stamp ? "자동 갱신 " + stamp + " (한국시간)" : "매일 아침 자동 갱신";
+
+  // 상단 신호 배너 (DBC 카나리아)
+  const banner = $("signalBanner"), bBadge = $("bannerBadge"), bTitle = $("bannerTitle");
+  $("bannerDate").textContent = "기준일 " + (dbc.as_of || "-");
+  if (dbc.triggered) {
+    banner.classList.add("is-go");
+    bBadge.className = "badge safe";
+    bBadge.textContent = "정상 · 투자 재개 신호";
+    bTitle.textContent = "DBC 1년 상승률 " + fmtPct(dbc.yoy_pct) + " — +15% 이하 진입!";
+  } else {
+    banner.classList.remove("is-go");
+    bBadge.className = "badge warn";
+    bBadge.textContent = "경고 · 현금 대피 구간";
+    bTitle.textContent = "DBC 1년 상승률 " + fmtPct(dbc.yoy_pct) + " — 아직 안전 구간(+15% 이하) 대기 중";
+  }
+
+  // DBC 카드
+  $("dbcPrice").textContent = fmtUsd(dbc.price);
+  $("dbcMeta").textContent = "1년 전(" + fmtUsd(dbc.prev_1y_price) + ") 대비 " + fmtPct(dbc.yoy_pct) + " · 마감 " + (dbc.as_of || "-");
+  const dbcBadge = $("dbcBadge");
+  dbcBadge.className = dbc.triggered ? "badge safe" : "badge warn";
+  dbcBadge.textContent = dbc.triggered ? "목표 도달" : "대기";
+  const dbcPct = Math.max(0, Math.min(100, (dbc.yoy_pct / 30) * 100));
+  const dbcMeter = $("dbcMeter");
+  dbcMeter.style.width = dbcPct.toFixed(1) + "%";
+  dbcMeter.style.background = dbc.triggered ? "var(--safe)" : "var(--warn)";
+
+  // TIP 카드
+  $("tipPrice").textContent = fmtUsd(tip.price);
+  $("tipMeta").textContent = "1·3·6개월 모두 플러스 판정 · 마감 " + (tip.as_of || "-");
+  const tipBadge = $("tipBadge");
+  tipBadge.className = tip.all_136_positive ? "badge safe" : "badge neg";
+  tipBadge.textContent = tip.all_136_positive ? "모두 플러스" : "미충족";
+  const tbody = document.querySelector("#tipTable tbody");
+  tbody.innerHTML = "";
+  (tip.periods || []).forEach((p) => {
+    const tr = document.createElement("tr");
+    const tdLabel = document.createElement("td");
+    tdLabel.textContent = p.label + " (" + String(p.date || "").slice(5) + ")";
+    const tdPrice = document.createElement("td");
+    tdPrice.className = "num";
+    tdPrice.style.color = "var(--muted)";
+    tdPrice.textContent = fmtUsd(p.price);
+    const tdPct = document.createElement("td");
+    tdPct.className = "num " + (p.pct > 0 ? "pos" : "neg-txt");
+    tdPct.textContent = fmtPct(p.pct);
+    tr.appendChild(tdLabel);
+    tr.appendChild(tdPrice);
+    tr.appendChild(tdPct);
+    tbody.appendChild(tr);
+  });
+
+  // 비트코인 카드
+  $("btcPrice").textContent = fmtKrw(btc.price);
+  $("btcMeta").textContent = "전일 대비 " + fmtPct(btc.change_pct) + " · 목표 " + fmtMan(btc.target) + " 원 · " + (btc.as_of || "-");
+  const btcBadge = $("btcBadge");
+  btcBadge.className = btc.reached ? "badge safe" : "badge warn";
+  btcBadge.textContent = btc.reached ? "7,300만 도달" : "목표 대기";
+  const btcRatio = Math.max(0, Math.min(100, (btc.price / btc.target) * 100));
+  $("btcMeter").style.width = btcRatio.toFixed(1) + "%";
+  $("btcMeter").style.background = btc.reached ? "var(--safe)" : "var(--blue)";
+  $("btcNow").textContent = "현재 " + fmtMan(btc.price);
+  const gap = ((btc.target / btc.price) - 1) * 100;
+  $("btcGap").textContent = btc.reached ? "목표 달성!" : "목표까지 " + fmtPct(gap);
+}
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// 1) 저장된 최신 시세(data.json) 읽기 — 실패하면 내장 기본값
+async function loadSnapshot() {
+  try {
+    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    render(json);
+    return true;
+  } catch (e) {
+    render(DEFAULT_DATA);
+    return false;
+  }
+}
+
+// 2) 방문 시 업비트 공개 API로 비트코인 실시간 시세 한 번 더 확인 — 실패하면 data.json 값 유지
+async function refreshBtcLive() {
+  try {
+    const res = await fetch("https://api.upbit.com/v1/ticker?markets=KRW-BTC", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const arr = await res.json();
+    const item = arr && arr[0];
+    if (!item || !item.trade_price) return false;
+    const price = Number(item.trade_price);
+    const chg = Math.round(Number(item.signed_change_rate) * 10000) / 100;
+    const ts = Number(item.trade_timestamp || item.timestamp || 0);
+    let asOf = "실시간";
+    if (ts) {
+      asOf = new Date(ts).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) + " 실시간";
+    }
+    const base = lastData || DEFAULT_DATA;
+    const next = Object.assign({}, base, {
+      btc: {
+        price: price,
+        change_pct: chg,
+        target: (base.btc && base.btc.target) || 73000000,
+        as_of: asOf,
+        reached: price >= ((base.btc && base.btc.target) || 73000000)
+      }
+    });
+    render(next);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function refreshAll(showToast) {
+  const btn = $("refreshBtn");
+  btn.textContent = "새로고침 중…";
+  const okFile = await loadSnapshot();
+  const okBtc = await refreshBtcLive();
+  btn.textContent = "새로고침";
+  if (showToast) {
+    if (!okFile && !okBtc) toast("시세를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+    else toast(okBtc ? "최신 시세로 갱신했어요." : "저장된 시세를 표시했어요.");
+  }
+}
+
+$("refreshBtn").addEventListener("click", () => refreshAll(true));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshBtcLive();
+});
+
+// PWA 서비스 워커
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+// 앱 설치 버튼 (지원 브라우저에서만 표시)
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $("installBtn").hidden = false;
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) {
+    toast("브라우저 메뉴에서 '홈 화면에 추가'를 눌러 주세요.");
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("installBtn").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("installBtn").hidden = true; });
+
+render(DEFAULT_DATA);
+loadSnapshot().then(() => refreshBtcLive());
+</script>
+</body>
+</html>

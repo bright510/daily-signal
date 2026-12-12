@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-13T07:35:00+09:00",
+  "updated_by": "GitHub Actions (update-data.yml)",
+  "dbc": {
+    "price": 28.73,
+    "prev_1y_price": 23.11,
+    "prev_1y_date": "2025-12-11",
+    "yoy_pct": 24.32,
+    "as_of": "2026-12-11",
+    "triggered": false
+  },
+  "tip": {
+    "price": 104.9,
+    "as_of": "2026-12-11",
+    "periods": [
+      { "label": "1개월", "date": "2026-11-11", "price": 105.26, "pct": -0.34 },
+      { "label": "3개월", "date": "2026-09-11", "price": 105.84, "pct": -0.89 },
+      { "label": "6개월", "date": "2026-06-11", "price": 109.6, "pct": -4.29 },
+      { "label": "12개월", "date": "2025-12-11", "price": 110.4, "pct": -4.98 }
+    ],
+    "all_136_positive": false
+  },
+  "btc": {
+    "price": 63188000,
+    "change_pct": -0.73,
+    "target": 73000000,
+    "as_of": "2026-12-12",
+    "reached": false
+  }
+}
