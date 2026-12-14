@@ -39,12 +39,12 @@
     "all_136_positive": false
   },
   "btc": {
-    "price": 64399000,
-    "change_pct": 1.07,
+    "price": 63266000,
+    "change_pct": -1.56,
     "target": 73000000,
-    "as_of": "12-13 08:58 실시간",
+    "as_of": "12-14 19:11 실시간",
     "reached": false
   },
-  "updated_at": "2026-12-13T08:58:37+09:00",
+  "updated_at": "2026-12-14T19:11:32+09:00",
   "updated_by": "GitHub Actions (update-data.yml)"
 }
