@@ -1,50 +1,50 @@
 {
   "dbc": {
-    "price": 28.5,
-    "prev_1y_price": 22.92,
-    "prev_1y_date": "2025-12-12",
-    "yoy_pct": 24.35,
-    "as_of": "2026-12-14",
+    "price": 28.61,
+    "prev_1y_price": 22.58,
+    "prev_1y_date": "2025-12-16",
+    "yoy_pct": 26.71,
+    "as_of": "2026-12-16",
     "triggered": false
   },
   "tip": {
-    "price": 105.15,
-    "as_of": "2026-12-14",
+    "price": 104.92,
+    "as_of": "2026-12-16",
     "periods": [
       {
         "label": "1개월",
-        "date": "2026-11-13",
-        "price": 104.61,
-        "pct": 0.52
+        "date": "2026-11-16",
+        "price": 104.57,
+        "pct": 0.33
       },
       {
         "label": "3개월",
-        "date": "2026-09-14",
-        "price": 105.82,
-        "pct": -0.63
+        "date": "2026-09-16",
+        "price": 105.39,
+        "pct": -0.45
       },
       {
         "label": "6개월",
-        "date": "2026-06-12",
-        "price": 109.61,
-        "pct": -4.07
+        "date": "2026-06-16",
+        "price": 109.76,
+        "pct": -4.41
       },
       {
         "label": "12개월",
-        "date": "2025-12-12",
-        "price": 110.23,
-        "pct": -4.61
+        "date": "2025-12-16",
+        "price": 110.17,
+        "pct": -4.77
       }
     ],
     "all_136_positive": false
   },
   "btc": {
-    "price": 60074000,
-    "change_pct": -0.27,
+    "price": 61322000,
+    "change_pct": 1.36,
     "target": 73000000,
-    "as_of": "12-16 18:56 실시간",
+    "as_of": "12-17 11:45 실시간",
     "reached": false
   },
-  "updated_at": "2026-12-16T18:57:00+09:00",
+  "updated_at": "2026-12-17T11:45:20+09:00",
   "updated_by": "GitHub Actions (update-data.yml)"
 }
